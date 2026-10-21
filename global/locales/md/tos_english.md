@@ -48,17 +48,19 @@ Users shall not engage in the following acts:
 1. The copyright of all content (text, images, code, etc.) on this site belongs to the operator or the rightful rights holder.
 2. Users may not reproduce, distribute, or modify this content without prior permission.
 3. Some content may be subject to separate licenses.
+4. Derivative works must comply with the original author’s license “as is.”
 
 ## Article 10 (Limitation of Liability)
 1. The Operator does not guarantee the accuracy, completeness, or timeliness of the information provided on the site.
 2. The Operator shall not be liable for any direct or indirect damages arising from the use of the service.
 3. The Site may be interrupted or errors may occur at any time.
 
-## Article 11 (Age Verification and Youth Protection)
-1. Self-Declaration Principle: This website is a global service and does not employ statutory identity verification systems (such as mobile phone or i-PIN verification) specific to South Korea or any other particular jurisdiction.
-2. User Responsibility: Access to age-restricted content is granted based on the user's self-declared age and confirmation. By clicking "Confirm" or "Enter," you represent and warrant that you are of legal age in your jurisdiction (typically 19+ in South Korea or 18+ internationally).
-3. Limitation of Liability: We shall not be held liable for any access by minors who misrepresent their age. We encourage parents and guardians to use parental control tools provided by operating systems or browsers to manage minor's access to sensitive content.
-4. No Guarantee of Absolute Filtering: Due to the technical nature of a static site (GitHub Pages), we do not guarantee the absolute prevention of access by unauthorized users beyond our self-declaration interface.
+## Article 11 (Special Provisions Regarding Content Access and the Protection of Minors)
+1. This site is a global website intended for users worldwide, and all content is managed in accordance with global standards and operating policies.
+2. This site does not directly operate real-name verification systems or identity verification systems through specific agencies (such as mobile phone verification or i-PIN) as required by laws and regulations in certain countries, including the Republic of Korea (e.g., the Act on Promotion of Information and Communications Network Utilization and Information Protection, etc.).
+3. Warnings such as “For Users Aged 19 and Older” or “Age Restriction” displayed on specific pages rely on the user’s voluntary confirmation and declaration.
+4. For all minor users, we recommend parental guidance and the use of parental control features at the OS or browser level to prevent exposure to sensitive content on this site. However, since we cannot guarantee that these features will completely block such content, please refrain from using the site whenever possible.
+5. This site is exempt from liability for any issues arising from users submitting false age information due to technical limitations.
 
 ## Article 12 (External Links)
 The site may contain links to external websites, and the operator shall not be held responsible for the content and policies of such sites.
