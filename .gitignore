@@ -27,3 +27,11 @@ package.json
 package-lock.json
 global/resources/data/doc_manifest.json
 global/resources/data/doc_status.json
+_drafts
+
+# End of life files
+global/wiki/doc/sub/*
+global/resources/images/wiki/ref/d2/*
+global/resources/templates/wikinavbox_sub_en.html
+global/resources/templates/wikinavbox_sub_ko.html
+global/resources/templates/wikinavbox_sub_ja.html
