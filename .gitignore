@@ -31,7 +31,9 @@ _drafts
 
 # End of life files
 global/wiki/doc/sub/*
+global/wiki/*/index_sub.html
 global/resources/images/wiki/ref/d2/*
 global/resources/templates/wikinavbox_sub_en.html
 global/resources/templates/wikinavbox_sub_ko.html
 global/resources/templates/wikinavbox_sub_ja.html
+global/wiki/en/index_sub.html
