@@ -1,9 +1,9 @@
 {
+  "section": "sub",
+  "updatedAt": "2026-12-14T22:51:14+09:00",
   "languages": {
     "en": 26,
     "ko": 14,
     "ja": 5
-  },
-  "section": "sub",
-  "updatedAt": "2026-12-14T22:29:45+09:00"
+  }
 }
