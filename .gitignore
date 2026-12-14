@@ -8,6 +8,7 @@ dev*
 devsec
 apuc-sw.github.io.code-workspace
 node_modules
+_tools
 
 # Dummy data files
 dummydata*
@@ -36,3 +37,4 @@ global/resources/images/wiki/ref/d2/*
 global/resources/templates/wikinavbox_sub_en.html
 global/resources/templates/wikinavbox_sub_ko.html
 global/resources/templates/wikinavbox_sub_ja.html
+global/resources/scripts/wikisec_easteregg_0.js

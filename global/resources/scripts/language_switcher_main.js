@@ -1,8 +1,9 @@
 (function () {
     let isLanguageSwitcherBound = false;
+    let translationDataCache = null;
 
     const SUPPORTED_LANGS = ['en', 'ko', 'ja'];
-    const DOC_SECTION = 'main'; // main용
+    const STATS_JSON_PATH = '/global/resources/data/translations_main.json';
 
     window.initializeLanguageSwitcher = async function () {
         const langSelect = document.getElementById('lang-select');
@@ -19,8 +20,8 @@
         // 현재 드롭다운 값 설정
         langSelect.value = currentLang;
 
-        // 옵션 라벨에 번역률 반영
-        await updateLanguageOptionLabels(langSelect, currentDocId);
+        // 언어별 문서 수 기준 백분율을 옵션 라벨에 반영
+        await updateLanguageOptionLabels(langSelect);
 
         // 중복 바인딩 방지
         if (isLanguageSwitcherBound) {
@@ -32,7 +33,7 @@
             const newLang = e.target.value;
             const currentUrl = new URL(window.location.href);
 
-            // doc는 순수 문서 ID만 유지
+            // doc는 참조/유지 목적으로만 쿼리에 남김
             currentUrl.searchParams.set('doc', currentDocId);
             currentUrl.searchParams.set('lang', newLang);
 
@@ -43,15 +44,63 @@
         });
     };
 
-    async function updateLanguageOptionLabels(langSelect, currentDocId) {
-        const rateEntries = await Promise.all(
-            SUPPORTED_LANGS.map(async (lang) => {
-                const rate = await getTranslationRateForLanguage(currentDocId, lang);
-                return [lang, rate];
-            })
-        );
+    async function loadTranslationCounts() {
+        if (translationDataCache) {
+            return translationDataCache;
+        }
 
-        const rateMap = Object.fromEntries(rateEntries);
+        try {
+            const response = await fetch(STATS_JSON_PATH, { cache: 'no-store' });
+            if (!response.ok) {
+                return null;																  
+            }
+            translationDataCache = await response.json();
+            return translationDataCache;
+        } catch (error) {
+            console.warn('Unable to load JSON translation counts.', error);
+            return null;
+        }
+    }
+
+    function extractDocCount(statsData, lang) {
+        if (!statsData || typeof statsData !== 'object') {
+
+            return null;						
+        }
+
+        const raw =
+            statsData?.languages?.[lang]?.count ??
+            statsData?.languages?.[lang] ??
+            statsData?.[lang]?.count ??
+            statsData?.[lang];
+
+        if (raw === undefined || raw === null || raw === '') {
+            return null;
+        }
+
+        const num = Number(raw);
+        if (!Number.isFinite(num) || num < 0) {
+            return null;
+        }
+
+        return Math.floor(num);
+    }
+
+    async function updateLanguageOptionLabels(langSelect) {
+        const statsData = await loadTranslationCounts();
+
+        const countsByLang = {};
+        const validCounts = [];
+
+        for (const lang of SUPPORTED_LANGS) {
+            const count = extractDocCount(statsData, lang);
+            countsByLang[lang] = count;
+            if (count !== null) {
+                validCounts.push(count);		
+            }		
+        }
+
+        const maxCount = validCounts.length > 0 ? Math.max(...validCounts) : 0;
 
         for (const lang of SUPPORTED_LANGS) {
             const option = langSelect.querySelector(`option[value="${lang}"]`);
@@ -62,82 +111,16 @@
             }
 
             const baseLabel = option.dataset.baseLabel;
-            const rate = rateMap[lang];
+            const count = countsByLang[lang];
 
-            option.textContent = rate === null
-                ? `${baseLabel} (--%)`
-                : `${baseLabel} (${rate}%)`;
-        }
-    }
-
-    let translationDataCache = null;
-
-    async function getTranslationRateForLanguage(docId, lang) {
-        if (!translationDataCache) {
-            try {
-                const response = await fetch('/global/resources/data/translations_main.json');
-                if (response.ok) {
-                    translationDataCache = await response.json();
-                }
-            } catch (e) {
-                console.warn("Unable to load JSON translation data. Replace with the existing method.");
+            if (count === null || maxCount <= 0) {
+                option.textContent = `${baseLabel} (--%)`;
+                continue;
             }
-        }
 
-        if (translationDataCache && translationDataCache[lang] !== undefined) {
-            return normalizeRate(translationDataCache[lang]);
-        }
-
-        const baseDocId = normalizeDocId(docId);
-        const primaryPath = buildPrimaryMarkdownPath(baseDocId, lang);
-
-        const markdownText = await fetchTextOrNull(primaryPath);
-        if (markdownText === null) return null;
-
-        const meta = extractDocMetaFromMarkdown(markdownText);
-        return meta ? normalizeRate(meta.translationRate) : null;
-    }
-
-    function buildPrimaryMarkdownPath(baseDocId, lang) {
-        return `/global/wiki/doc/${DOC_SECTION}/${baseDocId}_${lang}.md`;
-    }
-
-    async function fetchTextOrNull(path) {
-        try {
-            const response = await fetch(path);
-            if (!response.ok) {
-                return null;
-            }
-            return await response.text();
-        } catch (error) {
-            console.warn(`Fetch failed: ${path}`, error);
-            return null;
-        }
-    }
-
-    function extractDocMetaFromMarkdown(markdownText) {
-        const rateMatch = markdownText.match(/data-translation-rate=["'](\d+)["']/);
-        const langMatch = markdownText.match(/data-lang=["']([^"']+)["']/);
-        const titleMatch = markdownText.match(/data-title=["']([^"']+)["']/);
-
-        return {
-            title: titleMatch ? titleMatch : '',
-            translationRate: rateMatch ? rateMatch : '',
-            lang: langMatch ? langMatch : ''
-        };
-    }
-
-    function normalizeRate(value) {
-        if (value === undefined || value === null || value === '') {
-            return null;
-        }
-
-        const num = Number(String(value).replace('%', '').trim());
-        if (!Number.isFinite(num)) {
-            return null;
-        }
-
-        return Math.max(0, Math.min(100, Math.round(num)));
+            const rate = Math.max(0, Math.min(100, Math.round((count / maxCount) * 100)));
+            option.textContent = `${baseLabel} (${rate}%)`;
+        }									   
     }
 
     function stripExistingRateLabel(text) {

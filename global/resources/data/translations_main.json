@@ -5,5 +5,12 @@
   "chinese": 0,
   "russian": 0,
   "deutsch": 0,
-  "french": 0
+  "french": 0,
+  "section": "main",
+  "updatedAt": "2026-12-14T22:29:45+09:00",
+  "languages": {
+    "en": 11,
+    "ko": 5,
+    "ja": 4
+  }
 }

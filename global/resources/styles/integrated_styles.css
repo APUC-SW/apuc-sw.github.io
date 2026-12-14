@@ -1957,6 +1957,21 @@ article {
     z-index: -10;
 }
 
+.imgol-bottomfixed-3 {
+    position: fixed;
+    bottom: 50px;
+    right: 250px;
+    width: 300px;
+    height: auto;
+    display: block;
+    -webkit-user-drag: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    opacity: 0.15;
+    z-index: -10;
+}
+
 #servicedown-overlay {
     position: fixed;
     top: 0;

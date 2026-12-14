@@ -59,9 +59,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         let errorMarkdown = `
 # 404 - Not Found
 The requested document could not be found.
-I think this document what you are looking for is... it's wet. I presume?
+The address may be incorrect, the document may have been deleted recently, or it may never have existed in the first place.
 
-<image class="imgol-bottomfixed-2" src="/global/resources/images/err/404_image02.png" oncontextmenu="return false;">
+<image class="imgol-bottomfixed-3" src="/global/resources/images/err/404_image03.png" oncontextmenu="return false;">
 `;
 
         // 2. 다른 언어 버전이 존재하는지 모두 확인
@@ -96,11 +96,11 @@ I think this document what you are looking for is... it's wet. I presume?
             altLinkContent = `
 ## Why?
 Because this document is not an completely reviewed yet. But you're an lucky.
-See below, you can check this document to see other languages. Have it if you really want.
-Or, would you like to forget the language barrier for a moment and take a look at these three cute friends?
-Don't worry, these girls are androids. Our technicans will be fix her soon.
+See below, you can check this document to see other languages. Check it out if you really want.
+Or... Just waiting for a while... a while... a... **alot while...** Aaaand check it later. Who knows? Maybe it will be coming soon.
+Do you think you might grow old and die before that happens? Perhaps.
 
-<image class="imgol-bottomfixed-1" src="/global/resources/images/err/404_image01.png" oncontextmenu="return false;">
+<image class="imgol-bottomfixed-3" src="/global/resources/images/err/404_image04.png" oncontextmenu="return false;">
 <br>
 Related documents in other languages:
 
